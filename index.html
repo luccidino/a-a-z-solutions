@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A à Z Solutions — Logiciels pour les pros et les particuliers</title>
+<meta name="description" content="A à Z Solutions : A à Z Xtream (lecteur IPTV), A à Z gestion (gestion locative) et A à Z POS System (caisse). Téléchargements Windows, Mac et Android.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101a33'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='900' font-size='26' text-anchor='middle' fill='%23ff7a1a'%3EAZ%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0b1224; --bg2:#101a33; --card:#141f3d; --line:#24335c;
+    --txt:#eef2fb; --muted:#9fb0d4; --orange:#ff7a1a; --blue:#3d8bff; --green:#2fc07a;
+    --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+
+  /* En-tête */
+  header{position:sticky;top:0;z-index:10;background:rgba(11,18,36,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.15rem;letter-spacing:.2px}
+  .mono{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-weight:900;font-size:.95rem;
+        background:linear-gradient(135deg,var(--orange),#ff4d6d 55%,var(--blue));color:#fff;box-shadow:0 6px 18px rgba(255,122,26,.3)}
+  .brand small{display:block;font-weight:500;font-size:.72rem;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-top:-3px}
+  .links{display:flex;gap:26px;font-size:.95rem;color:var(--muted)}
+  .links a:hover{color:var(--txt)}
+  .burger{display:none;background:none;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:8px 12px;font-size:1rem}
+
+  /* Accroche */
+  .hero{padding:90px 0 70px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:-40% -10% auto auto;width:620px;height:620px;border-radius:50%;
+    background:radial-gradient(circle,rgba(61,139,255,.25),transparent 65%);pointer-events:none}
+  .hero::after{content:"";position:absolute;left:-180px;bottom:-260px;width:520px;height:520px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,122,26,.18),transparent 65%);pointer-events:none}
+  .tag{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:99px;color:var(--muted);font-size:.85rem;margin-bottom:22px}
+  .hero h1{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.1;font-weight:850;max-width:780px}
+  .grad{background:linear-gradient(90deg,var(--orange),#ff4d6d,var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--muted);font-size:1.15rem;max-width:620px;margin:22px 0 34px}
+  .btns{display:flex;flex-wrap:wrap;gap:14px}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:12px;font-weight:650;font-size:.98rem;transition:.2s;border:1px solid transparent;cursor:pointer}
+  .btn-main{background:var(--orange);color:#fff;box-shadow:0 8px 22px rgba(255,122,26,.35)}
+  .btn-main:hover{transform:translateY(-2px);background:#ff8a33}
+  .btn-ghost{border-color:var(--line);color:var(--txt);background:rgba(255,255,255,.03)}
+  .btn-ghost:hover{border-color:var(--muted)}
+
+  /* Sections */
+  section{padding:80px 0}
+  .head{text-align:center;max-width:680px;margin:0 auto 48px}
+  .head h2{font-size:clamp(1.7rem,3.4vw,2.4rem);font-weight:800}
+  .head p{color:var(--muted);margin-top:10px}
+
+  /* Cartes logiciels */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px;display:flex;flex-direction:column;transition:.25s}
+  .card:hover{transform:translateY(-4px);border-color:#38508a}
+  .ico{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-size:1.6rem;margin-bottom:18px}
+  .card h3{font-size:1.3rem;margin-bottom:6px}
+  .card .sub{color:var(--orange);font-weight:600;font-size:.9rem;margin-bottom:12px}
+  .card p{color:var(--muted);font-size:.96rem;flex:1}
+  .card .more{margin-top:20px;font-weight:650;color:var(--blue)}
+
+  /* Fiches détaillées */
+  .product{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:start;padding:56px 0;border-top:1px solid var(--line)}
+  .product:first-of-type{border-top:none}
+  .product h2{font-size:2rem;font-weight:800;display:flex;align-items:center;gap:14px}
+  .product .lead{color:var(--muted);font-size:1.08rem;margin:12px 0 22px}
+  .feat{list-style:none;display:grid;gap:10px}
+  .feat li{padding-left:30px;position:relative}
+  .feat li::before{content:"✓";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:6px;background:rgba(47,192,122,.15);color:var(--green);font-size:.8rem;display:grid;place-items:center;font-weight:900;margin-top:3px}
+  .dl{background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .dl h4{font-size:1rem;margin-bottom:16px;color:var(--muted);text-transform:uppercase;letter-spacing:1.2px;font-size:.8rem}
+  .dlbtn{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:var(--card);transition:.2s}
+  .dlbtn:hover{border-color:var(--orange);background:#1a2850}
+  .dlbtn b{display:block;font-size:.98rem}
+  .dlbtn span{color:var(--muted);font-size:.85rem}
+  .dlbtn .arr{color:var(--orange);font-weight:800;font-size:1.2rem}
+  .dlbtn.soon{opacity:.55;pointer-events:none}
+  .note{font-size:.86rem;color:var(--muted);margin-top:14px}
+  .badge{display:inline-block;font-size:.75rem;padding:3px 10px;border-radius:99px;background:rgba(61,139,255,.15);color:#8fbaff;font-weight:600;vertical-align:middle}
+
+  /* Encadré Fire TV */
+  .firetv{margin-top:18px;padding:18px;border-radius:14px;background:linear-gradient(135deg,rgba(255,122,26,.12),rgba(61,139,255,.10));border:1px solid #3a4a78}
+  .firetv b{color:var(--orange)}
+  .firetv ol{margin:10px 0 0 20px;color:var(--muted);font-size:.93rem}
+  .code{white-space:nowrap;font-family:Consolas,Menlo,monospace;background:#0a1020;padding:2px 8px;border-radius:6px;color:#fff}
+
+  /* Atouts */
+  .why{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .why div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .why b{display:block;margin:8px 0 4px}
+  .why p{color:var(--muted);font-size:.92rem}
+  .why .e{font-size:1.5rem}
+
+  /* Contact */
+  .contact{text-align:center;background:linear-gradient(135deg,#16224a,#0f1730);border:1px solid var(--line);border-radius:24px;padding:56px 24px}
+  .contact h2{font-size:2rem;font-weight:800}
+  .contact p{color:var(--muted);margin:10px 0 26px}
+
+  footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:.88rem}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  .foot a:hover{color:var(--txt)}
+
+  @media (max-width:900px){
+    .cards,.why{grid-template-columns:1fr 1fr}
+    .product{grid-template-columns:1fr;gap:26px}
+  }
+  @media (max-width:640px){
+    .links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg2);border-bottom:1px solid var(--line)}
+    .links.open{display:flex}
+    .links a{padding:14px 22px;border-top:1px solid var(--line)}
+    .burger{display:block}
+    .cards,.why{grid-template-columns:1fr}
+    .hero{padding:60px 0 50px}
+    section{padding:56px 0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="brand"><span class="mono">A–Z</span><span>A à Z Solutions<small>Logiciels</small></span></a>
+    <nav class="links" id="menu">
+      <a href="#logiciels">Logiciels</a>
+      <a href="#xtream">Xtream</a>
+      <a href="#gestion">Gestion</a>
+      <a href="#pos">POS System</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="burger" onclick="document.getElementById('menu').classList.toggle('open')" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="tag">Windows · Mac · Android · Fire TV</span>
+    <h1>Des logiciels simples,<br><span class="grad">de A à Z.</span></h1>
+    <p>Lecteur IPTV, gestion locative, caisse enregistreuse : des outils pensés pour le quotidien, faciles à installer et mis à jour automatiquement.</p>
+    <div class="btns">
+      <a href="#logiciels" class="btn btn-main">Voir les logiciels ↓</a>
+      <a href="#contact" class="btn btn-ghost">Nous contacter</a>
+    </div>
+  </div>
+</div>
+
+<section id="logiciels">
+  <div class="wrap">
+    <div class="head">
+      <h2>Nos logiciels</h2>
+      <p>Choisissez votre outil, téléchargez-le et installez-le en quelques minutes.</p>
+    </div>
+    <div class="cards">
+      <a class="card" href="#xtream">
+        <div class="ico" style="background:rgba(255,122,26,.15)">▶</div>
+        <h3>A à Z Xtream</h3>
+        <div class="sub">Lecteur IPTV</div>
+        <p>Regardez vos chaînes, films et séries avec vos codes Xtream, sur téléphone, tablette, Fire TV, PC et Mac.</p>
+        <span class="more">Découvrir →</span>
+      </a>
+      <a class="card" href="#gestion">
+        <div class="ico" style="background:rgba(61,139,255,.15)">🏠</div>
+        <h3>A à Z gestion</h3>
+        <div class="sub">Gestion locative</div>
+        <p>Biens, locataires, loyers, quittances et révisions IRL : tout pour gérer vos locations comme un pro.</p>
+        <span class="more">Découvrir →</span>
+      </a>
+      <a class="card" href="#pos">
+        <div class="ico" style="background:rgba(47,192,122,.15)">🧾</div>
+        <h3>A à Z POS System</h3>
+        <div class="sub">Logiciel de caisse</div>
+        <p>Encaissez vite, imprimez vos tickets et prenez les commandes depuis un téléphone ou une tablette.</p>
+        <span class="more">Découvrir →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+
+    <!-- A à Z Xtream -->
+    <div class="product" id="xtream">
+      <div>
+        <h2>▶ A à Z Xtream</h2>
+        <p class="lead">Le lecteur IPTV clair et rapide pour vos codes Xtream.</p>
+        <ul class="feat">
+          <li>Chaînes TV, films et séries triés par ordre alphabétique ou par date</li>
+          <li>Sous-titres et pistes audio, avec recherche de sous-titres en ligne</li>
+          <li>Replay (rattrapage TV) si votre abonnement le propose</li>
+          <li>Affichage adapté au téléphone, à la tablette ou à la télévision</li>
+          <li>Envoi vers Chromecast et réception DLNA</li>
+          <li>Interface en plusieurs langues et mises à jour automatiques</li>
+        </ul>
+        <p class="note">A à Z Xtream est un lecteur : il ne fournit aucune chaîne ni aucun contenu. Utilisez-le avec un abonnement légal.</p>
+      </div>
+      <div class="dl">
+        <h4>Télécharger</h4>
+        <a class="dlbtn" data-file="xtream/AaZ_Xtream.apk"><div><b>Android · Fire TV</b><span>Fichier APK</span></div><span class="arr">↓</span></a>
+        <a class="dlbtn" data-file="xtream/AaZ_Xtream_Setup.exe"><div><b>Windows</b><span>Installateur .exe</span></div><span class="arr">↓</span></a>
+        <a class="dlbtn" data-file="xtream/AaZ_Xtream.dmg"><div><b>Mac</b><span>Image disque .dmg</span></div><span class="arr">↓</span></a>
+        <div class="firetv">
+          <b>Sur Fire TV Stick</b>
+          <ol>
+            <li>Installez l'appli <b>Downloader</b> depuis l'Amazon Appstore.</li>
+            <li>Dans Downloader, tapez : <span class="code">a-a-z-solutions.fr/xtream</span></li>
+            <li>Validez, puis installez l'application.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- A à Z gestion -->
+    <div class="product" id="gestion">
+      <div>
+        <h2>🏠 A à Z gestion</h2>
+        <p class="lead">La gestion locative complète pour les propriétaires bailleurs.</p>
+        <ul class="feat">
+          <li>Biens, locataires et paiements, avec un espace par société bailleresse</li>
+          <li>Quittances et factures à votre logo, prêtes pour enveloppe à fenêtre</li>
+          <li>Révision des loyers avec mise à jour automatique des indices IRL</li>
+          <li>Régularisation des charges, dépôt de garantie et relances d'impayés</li>
+          <li>Modèles de baux : habitation, meublé, commercial 3/6/9…</li>
+          <li>Plusieurs postes reliés en temps réel sur votre réseau</li>
+        </ul>
+        <p class="note"><span class="badge">Essai gratuit 30 jours</span> &nbsp;Licence annuelle, 3 postes inclus.</p>
+      </div>
+      <div class="dl">
+        <h4>Télécharger</h4>
+        <a class="dlbtn" data-file="gestion/AaZ_Gestion_Setup.exe"><div><b>Windows</b><span>Installateur .exe</span></div><span class="arr">↓</span></a>
+        <a class="dlbtn" data-file="gestion/AaZ_Gestion.dmg"><div><b>Mac</b><span>Image disque .dmg</span></div><span class="arr">↓</span></a>
+        <a class="dlbtn soon"><div><b>Android · iPhone</b><span>Bientôt disponible</span></div><span class="arr">…</span></a>
+        <a href="#contact" class="btn btn-main" style="width:100%;justify-content:center;margin-top:8px">Acheter une licence</a>
+      </div>
+    </div>
+
+    <!-- A à Z POS System -->
+    <div class="product" id="pos">
+      <div>
+        <h2>🧾 A à Z POS System</h2>
+        <p class="lead">Une caisse simple et professionnelle pour bars et petits commerces.</p>
+        <ul class="feat">
+          <li>Catégories et articles à organiser dans l'ordre de votre choix</li>
+          <li>Encaissement rapide avec ou sans ticket</li>
+          <li>Impression sur imprimante ticket USB</li>
+          <li>Tickets en attente, repris depuis n'importe quel appareil</li>
+          <li>Prise de commande sur téléphone et tablette en Wi-Fi</li>
+        </ul>
+      </div>
+      <div class="dl">
+        <h4>Télécharger</h4>
+        <a class="dlbtn" data-file="pos/AaZ_POS_Setup.exe"><div><b>Windows</b><span>Installateur .exe (32 et 64 bits)</span></div><span class="arr">↓</span></a>
+        <a class="dlbtn soon"><div><b>Android · iPhone</b><span>Bientôt disponible</span></div><span class="arr">…</span></a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="head"><h2>Pourquoi A à Z ?</h2></div>
+    <div class="why">
+      <div><span class="e">⚡</span><b>Simple</b><p>Installation en quelques clics, sans réglage compliqué.</p></div>
+      <div><span class="e">🔄</span><b>À jour</b><p>Les mises à jour arrivent directement dans l'application.</p></div>
+      <div><span class="e">💻</span><b>Partout</b><p>Windows, Mac, Android et Fire TV selon le logiciel.</p></div>
+      <div><span class="e">🤝</span><b>Proche</b><p>Un contact direct avec le créateur des logiciels.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <h2>Une question, une licence ?</h2>
+      <p>Écrivez-nous, nous répondons rapidement.</p>
+      <a class="btn btn-main" href="mailto:contact@a-a-z-solutions.fr">✉ contact@a-a-z-solutions.fr</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="y"></span> A à Z Solutions</span>
+    <span><a href="mentions-legales.html">Mentions légales</a></span>
+  </div>
+</footer>
+
+<script>
+  // ► Seul réglage à faire : votre nom d'utilisateur GitHub et le nom du dépôt des fichiers.
+  const GITHUB_USER = "luccidino";
+  const DEPOT_FICHIERS = "a-a-z-telechargements";
+
+  // Chaque logiciel a sa « release » (xtream, gestion, pos) : le lien reste le même à chaque mise à jour.
+  const base = `https://github.com/${GITHUB_USER}/${DEPOT_FICHIERS}/releases/download/`;
+  document.querySelectorAll(".dlbtn[data-file]").forEach(a => { a.href = base + a.dataset.file; });
+  document.getElementById("y").textContent = new Date().getFullYear();
+  document.querySelectorAll("#menu a").forEach(a => a.onclick = () => document.getElementById("menu").classList.remove("open"));
+</script>
+</body>
+</html>
