@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&display=swap');
   :root{
     --bg:#0b1224; --bg2:#101a33; --card:#141f3d; --line:#24335c;
     --txt:#eef2fb; --muted:#9fb0d4; --orange:#ff7a1a; --blue:#3d8bff; --green:#2fc07a;
@@ -12,9 +13,11 @@
   /* En-tête */
   header{position:sticky;top:0;z-index:10;background:rgba(11,18,36,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
   .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
-  .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.15rem;letter-spacing:.2px}
-  .mono{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-weight:900;font-size:.95rem;
-        background:linear-gradient(135deg,var(--orange),#ff4d6d 55%,var(--blue));color:#fff;box-shadow:0 6px 18px rgba(255,122,26,.3)}
+  .brand{display:flex;align-items:center;gap:12px;font-family:'Space Grotesk',"Segoe UI",system-ui,sans-serif;font-weight:700;font-size:1.2rem;letter-spacing:-.2px}
+  .brand .o{color:var(--orange)}
+  .brand small{font-family:"Segoe UI",system-ui,sans-serif}
+  .mono{width:40px;height:40px;display:block;flex:none}
+  .mono svg{display:block}
   .brand small{display:block;font-weight:500;font-size:.72rem;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-top:-3px}
   .links{display:flex;gap:26px;font-size:.95rem;color:var(--muted)}
   .links a:hover{color:var(--txt)}
