@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /xtream/
+
+Sitemap: https://a-a-z-solutions.fr/sitemap.xml
