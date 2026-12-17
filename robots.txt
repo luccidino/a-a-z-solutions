@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /xtream/
+Disallow: /azplayerx/
 
 Sitemap: https://a-a-z-solutions.fr/sitemap.xml
