@@ -1,0 +1,6 @@
+{
+  "android": { "version": "1.0.6", "url": "https://github.com/luccidino/a-a-z-telechargements/releases/download/azplayerx/AZ_Player_X.apk", "notes": "Mises à jour automatiques activées." },
+  "win": { "version": "1.0.5", "url": "https://github.com/luccidino/a-a-z-telechargements/releases/download/azplayerx/AZ_Player_X_Setup.exe", "notes": "Mises à jour automatiques activées." },
+  "mac": { "version": "1.0.5", "url": "https://github.com/luccidino/a-a-z-telechargements/releases/download/azplayerx/AZ_Player_X_Intel.dmg", "notes": "Mises à jour automatiques activées." },
+  "mac-arm64": { "version": "1.0.5", "url": "https://github.com/luccidino/a-a-z-telechargements/releases/download/azplayerx/AZ_Player_X.dmg", "notes": "Mises à jour automatiques activées." }
+}
