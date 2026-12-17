@@ -66,12 +66,6 @@
   .feat li::before{content:"✓";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:6px;background:rgba(47,192,122,.15);color:var(--green);font-size:.8rem;display:grid;place-items:center;font-weight:900;margin-top:3px}
   .dl{background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
   .dl h4{font-size:1rem;margin-bottom:16px;color:var(--muted);text-transform:uppercase;letter-spacing:1.2px;font-size:.8rem}
-  .dlbtn{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:var(--card);transition:.2s}
-  .dlbtn:hover{border-color:var(--orange);background:#1a2850}
-  .dlbtn b{display:block;font-size:.98rem}
-  .dlbtn span{color:var(--muted);font-size:.85rem}
-  .dlbtn .arr{color:var(--orange);font-weight:800;font-size:1.2rem}
-  .dlbtn.soon{opacity:.55;pointer-events:none}
   .note{font-size:.86rem;color:var(--muted);margin-top:14px}
   .badge{display:inline-block;font-size:.75rem;padding:3px 10px;border-radius:99px;background:rgba(61,139,255,.15);color:#8fbaff;font-weight:600;vertical-align:middle}
 
@@ -133,3 +127,19 @@
   .faq details p{margin:12px 0 0}
   .others{display:grid;grid-template-columns:1fr 1fr;gap:18px}
   @media (max-width:900px){ .pgrid{grid-template-columns:1fr;gap:26px} .steps{grid-template-columns:1fr} .others{grid-template-columns:1fr} }
+
+  /* Boutons de téléchargement en relief */
+  .dlbtn{display:flex;align-items:center;gap:14px;padding:13px 16px;margin-bottom:16px;border-radius:16px;border:1px solid #3a5190;
+    background:linear-gradient(180deg,#2c4074 0%,#1d2d58 55%,#16244a 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -2px 0 rgba(0,0,0,.25),0 6px 0 #0a1230,0 12px 22px rgba(0,0,0,.45);
+    transition:transform .12s,box-shadow .12s,border-color .2s,background .2s}
+  .dlbtn:hover{border-color:var(--orange);background:linear-gradient(180deg,#344b88 0%,#22356a 55%,#1a2b58 100%)}
+  .dlbtn:active{transform:translateY(5px);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(0,0,0,.25),0 1px 0 #0a1230,0 4px 10px rgba(0,0,0,.4)}
+  .dlbtn div{flex:1;min-width:0}
+  .dlbtn b{display:block;font-size:1.02rem;color:#fff;line-height:1.25}
+  .dlbtn div span{display:block;color:#b9c6e6;font-size:.86rem}
+  .dlbtn .dlico{width:44px;height:44px;flex:none;border-radius:12px;display:grid;place-items:center;color:#fff;
+    background:linear-gradient(180deg,#ff9a4a 0%,#f2690f 60%,#d9560a 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 3px 0 #8a3305}
+  .dlbtn .arr{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.1rem;color:var(--orange);
+    background:rgba(255,255,255,.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+  .dlbtn.soon{pointer-events:none;filter:grayscale(.85);opacity:.6;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 3px 0 #0a1230}
