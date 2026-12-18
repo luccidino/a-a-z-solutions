@@ -1,0 +1,10 @@
+{
+  "win": {
+    "version": "3.2",
+    "url": "https://a-a-z-solutions.fr/telechargements/pos/A-a-Z-POS-System-3.2.zip",
+    "size": 1600021,
+    "sha256": "43edc869ac52b7435cccd1af4c1bd21314cfe263504faf3b913c56520fef5132",
+    "sig": "814f9c2bef24b5544045ad50a99161531800cf369a262d21d1644ad3fa0e6787bfaf2103288504732b8cca6f3c33ee44ae051e93393ae58b87afd13740bc1c0a",
+    "notes": "• Mise à jour en ligne : le logiciel prévient quand une nouvelle version existe et s'installe en un clic.\n• Terminaux de paiement : TPE bancaires (réseau ou USB), SumUp, Square, Stripe, Viva Wallet.\n• Réglages : boutons du bas réorganisés."
+  }
+}
