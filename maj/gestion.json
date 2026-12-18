@@ -1,0 +1,11 @@
+{
+ "version": "2.13.0",
+ "date": "2026-12-18",
+ "notes": [
+  "Mise à jour du logiciel en un clic depuis le bandeau « Nouvelle version disponible »",
+  "Nouveau logo : une maison dont le toit est le A et la façade le Z"
+ ],
+ "paquet": "https://a-a-z-solutions.fr/telechargements/gestion/maj/A-a-Z-gestion-app-2.13.0.zip",
+ "sha256": "8603bc42b3977f68ac9af42d41fd06ab04514b95191cca5aac891e31352caece",
+ "taille": 725849
+}
