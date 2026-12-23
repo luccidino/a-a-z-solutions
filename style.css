@@ -13,13 +13,13 @@
   /* En-tête */
   header{position:sticky;top:0;z-index:10;background:rgba(11,18,36,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
   .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
-  .brand{display:flex;align-items:center;gap:12px;font-family:'Space Grotesk',"Segoe UI",system-ui,sans-serif;font-weight:700;font-size:1.2rem;letter-spacing:-.2px}
+  .brand{white-space:nowrap;display:flex;align-items:center;gap:12px;font-family:'Space Grotesk',"Segoe UI",system-ui,sans-serif;font-weight:700;font-size:1.2rem;letter-spacing:-.2px}
   .brand .o{color:var(--orange)}
   .brand small{font-family:"Segoe UI",system-ui,sans-serif}
   .mono{width:40px;height:40px;display:block;flex:none}
   .mono svg{display:block}
   .brand small{display:block;font-weight:500;font-size:.72rem;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-top:-3px}
-  .links{display:flex;gap:26px;font-size:.95rem;color:var(--muted)}
+  .links{display:flex;gap:20px;font-size:.92rem;color:var(--muted);white-space:nowrap}
   .links a:hover{color:var(--txt)}
   .burger{display:none;background:none;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:8px 12px;font-size:1rem}
 
@@ -47,7 +47,7 @@
   .head p{color:var(--muted);margin-top:10px}
 
   /* Cartes logiciels */
-  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px;display:flex;flex-direction:column;transition:.25s}
   .card:hover{transform:translateY(-4px);border-color:#38508a}
   .ico{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-size:1.6rem;margin-bottom:18px}
@@ -95,11 +95,15 @@
     .cards,.why{grid-template-columns:1fr 1fr}
     .product{grid-template-columns:1fr;gap:26px}
   }
-  @media (max-width:640px){
+  @media (max-width:1060px){
     .links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg2);border-bottom:1px solid var(--line)}
     .links.open{display:flex}
     .links a{padding:14px 22px;border-top:1px solid var(--line)}
     .burger{display:block}
+    .lsw{margin-inline-start:auto;margin-inline-end:10px}
+    .brand{white-space:nowrap}
+  }
+  @media (max-width:640px){
     .cards,.why{grid-template-columns:1fr}
     .hero{padding:60px 0 50px}
     section{padding:56px 0}
@@ -126,7 +130,8 @@
   .faq details[open] summary::after{content:"–"}
   .faq details p{margin:12px 0 0}
   .others{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-  @media (max-width:900px){ .pgrid{grid-template-columns:1fr;gap:26px} .steps{grid-template-columns:1fr} .others{grid-template-columns:1fr} }
+  .others.tri{grid-template-columns:repeat(3,1fr)}
+  @media (max-width:900px){ .pgrid{grid-template-columns:1fr;gap:26px} .steps{grid-template-columns:1fr} .others,.others.tri{grid-template-columns:1fr} }
 
   /* Boutons de téléchargement en relief */
   .dlbtn{display:flex;align-items:center;gap:14px;padding:13px 16px;margin-bottom:16px;border-radius:16px;border:1px solid #3a5190;
