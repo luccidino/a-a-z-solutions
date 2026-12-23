@@ -143,3 +143,18 @@
   .dlbtn .arr{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.1rem;color:var(--orange);
     background:rgba(255,255,255,.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
   .dlbtn.soon{pointer-events:none;filter:grayscale(.85);opacity:.6;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 3px 0 #0a1230}
+
+  /* Sélecteur de langue */
+  .lsw{display:flex;gap:2px;margin-inline-start:18px;border:1px solid var(--line);border-radius:10px;padding:3px}
+  .lsw a{font-size:.78rem;font-weight:700;color:var(--muted);padding:4px 8px;border-radius:7px;line-height:1.2}
+  .lsw a:hover{color:var(--txt)}
+  .lsw a.on{background:var(--orange);color:#fff}
+  @media (max-width:640px){ .lsw{margin-inline-start:auto;margin-inline-end:6px;gap:0;padding:2px} .lsw a{padding:4px 5px;font-size:.72rem} .brand{gap:7px;font-size:.98rem;white-space:nowrap} .brand .mono svg{width:34px;height:34px} }
+
+  /* Arabe : lecture de droite à gauche */
+  [dir="rtl"] body{font-family:"Segoe UI",Tahoma,"Noto Sans Arabic","Geeza Pro",system-ui,Arial,sans-serif}
+  [dir="rtl"] .feat li{padding-left:0;padding-right:30px}
+  [dir="rtl"] .feat li::before{left:auto;right:0}
+  [dir="rtl"] .faq summary::after{float:left}
+  [dir="rtl"] .hero::after{left:auto;right:-180px}
+  [dir="rtl"] h1,[dir="rtl"] h2,[dir="rtl"] h3,[dir="rtl"] .brand small,[dir="rtl"] .dl h4,[dir="rtl"] .tag{letter-spacing:0}
