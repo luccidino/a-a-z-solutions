@@ -1,11 +1,11 @@
 {
- "version": "2.13.0",
- "date": "2026-12-18",
+ "version": "2.14.0",
+ "date": "2026-12-23",
  "notes": [
-  "Mise à jour du logiciel en un clic depuis le bandeau « Nouvelle version disponible »",
-  "Nouveau logo : une maison dont le toit est le A et la façade le Z"
+  "Le logiciel s'appelle désormais « A à Z gestion immobilière »",
+  "Vos données restent au même endroit : rien à déplacer"
  ],
- "paquet": "https://a-a-z-solutions.fr/telechargements/gestion/maj/A-a-Z-gestion-app-2.13.0.zip",
- "sha256": "8603bc42b3977f68ac9af42d41fd06ab04514b95191cca5aac891e31352caece",
- "taille": 725849
+ "paquet": "https://a-a-z-solutions.fr/telechargements/gestion/maj/A-a-Z-gestion-app-2.14.0.zip",
+ "sha256": "968414e423bab14450ce8b617aa3d8e794268157655a868c779bbc0735296e98",
+ "taille": 725942
 }
