@@ -1,13 +1,14 @@
 {
-  "version": "1.14",
+  "version": "1.15",
   "notes": {
-    "fr": "Essai gratuit de 7 jours, licences et mises à jour en ligne.",
-    "en": "7-day free trial, licences and online updates.",
-    "es": "Prueba gratuita de 7 días, licencias y actualizaciones en línea.",
-    "zh": "7 天免费试用、许可证和在线更新。"
+    "fr": "Nouveau jeu : le Tour du monde. Boutons de jeux séparés à l'accueil.",
+    "en": "New game: Around the World. Separate game buttons on the home screen.",
+    "es": "Nuevo juego: la Vuelta al mundo. Botones de juego separados en el inicio.",
+    "zh": "新游戏：环游世界。主页游戏按钮分开显示。"
   },
   "page": "https://a-a-z-solutions.fr/dartkiller/",
-  "android": "https://github.com/luccidino/a-a-z-telechargements/raw/main/dartkiller/Dart-Killer.apk",
-  "mac_arm64": "https://github.com/luccidino/a-a-z-telechargements/raw/main/dartkiller/Dart-Killer.dmg",
-  "mac_x64": "https://github.com/luccidino/a-a-z-telechargements/raw/main/dartkiller/Dart-Killer-Intel.dmg"
+  "android": "https://github.com/luccidino/a-a-z-telechargements/releases/download/dartkiller-1.14/Dart-Killer.apk",
+  "mac_arm64": "https://github.com/luccidino/a-a-z-telechargements/releases/download/dartkiller-1.14/Dart-Killer.dmg",
+  "mac_x64": "https://github.com/luccidino/a-a-z-telechargements/releases/download/dartkiller-1.14/Dart-Killer-Intel.dmg",
+  "windows": "https://github.com/luccidino/a-a-z-telechargements/releases/download/dartkiller-1.14/Dart-Killer-Setup.exe"
 }
