@@ -1,0 +1,22 @@
+name: Mise à jour automatique de l'IRL
+on:
+  schedule:
+    - cron: "23 7 * * *"   # chaque jour vers 8 h 23 (heure de Paris en hiver)
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  maj:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python .github/scripts/maj_irl.py
+      - name: Publier si un nouvel indice est paru
+        run: |
+          git config user.name "A a Z Solutions (robot IRL)"
+          git config user.email "contact@a-a-z-solutions.fr"
+          git add outils
+          git diff --cached --quiet || (git commit -m "IRL : nouvel indice INSEE" && git push)
