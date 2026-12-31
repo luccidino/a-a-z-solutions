@@ -1,0 +1,13 @@
+{
+  "version": "1.14",
+  "notes": {
+    "fr": "Essai gratuit de 7 jours, licences et mises à jour en ligne.",
+    "en": "7-day free trial, licences and online updates.",
+    "es": "Prueba gratuita de 7 días, licencias y actualizaciones en línea.",
+    "zh": "7 天免费试用、许可证和在线更新。"
+  },
+  "page": "https://a-a-z-solutions.fr/dartkiller/",
+  "android": "",
+  "mac_arm64": "https://github.com/luccidino/a-a-z-telechargements/raw/main/dartkiller/Dart-Killer.dmg",
+  "mac_x64": "https://github.com/luccidino/a-a-z-telechargements/raw/main/dartkiller/Dart-Killer-Intel.dmg"
+}
