@@ -7,7 +7,7 @@
     "zh": "301、501、701 中建议收镖方式现在醒目显示。新增：Windows 版 Dart Killer。"
   },
   "page": "https://a-a-z-solutions.fr/dartkiller/",
-  "android": "https://github.com/luccidino/a-a-z-telechargements/releases/download/dartkiller-1-16/dart.killer.1.16.apk",
+  "android": "https://github.com/luccidino/a-a-z-telechargements/releases/download/dartkiller-1-16/DartKiller.apk",
   "mac_arm64": "https://github.com/luccidino/a-a-z-telechargements/releases/download/dartkiller-1-16/Dart-Killer-1.16-arm64.dmg",
   "mac_x64": "https://github.com/luccidino/a-a-z-telechargements/releases/download/dartkiller-1-16/Dart-Killer-1.16-x64.dmg",
   "windows": "https://github.com/luccidino/a-a-z-telechargements/releases/download/dartkiller-1-16/Dart-Killer-1.16-Setup.exe"
