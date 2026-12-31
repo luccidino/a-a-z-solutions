@@ -1,22 +1,22 @@
 {
   "android": {
-    "version": "1.0.10",
+    "version": "1.0.12",
     "url": "https://github.com/luccidino/a-a-z-telechargements/releases/download/azplayerx/AZ_Player_X.apk",
-    "notes": "Les quatre tarifs en quatre blocs ; tiret automatique dans le code de licence."
+    "notes": "Bouton « Accueil » dans le lecteur ; Windows : lecture des chaînes et films en HEVC corrigée."
   },
   "win": {
-    "version": "1.0.9",
+    "version": "1.0.11",
     "url": "https://github.com/luccidino/a-a-z-telechargements/releases/download/azplayerx/AZ_Player_X_Setup.exe",
-    "notes": "Les quatre tarifs en quatre blocs ; tiret automatique dans le code de licence."
+    "notes": "Bouton « Accueil » dans le lecteur ; Windows : lecture des chaînes et films en HEVC corrigée."
   },
   "mac": {
-    "version": "1.0.9",
+    "version": "1.0.11",
     "url": "https://github.com/luccidino/a-a-z-telechargements/releases/download/azplayerx/AZ_Player_X_Intel.dmg",
-    "notes": "Les quatre tarifs en quatre blocs ; tiret automatique dans le code de licence."
+    "notes": "Bouton « Accueil » dans le lecteur ; Windows : lecture des chaînes et films en HEVC corrigée."
   },
   "mac-arm64": {
-    "version": "1.0.9",
+    "version": "1.0.11",
     "url": "https://github.com/luccidino/a-a-z-telechargements/releases/download/azplayerx/AZ_Player_X.dmg",
-    "notes": "Les quatre tarifs en quatre blocs ; tiret automatique dans le code de licence."
+    "notes": "Bouton « Accueil » dans le lecteur ; Windows : lecture des chaînes et films en HEVC corrigée."
   }
 }
