@@ -7,7 +7,7 @@
     "zh": "7 天免费试用、许可证和在线更新。"
   },
   "page": "https://a-a-z-solutions.fr/dartkiller/",
-  "android": "",
+  "android": "https://github.com/luccidino/a-a-z-telechargements/raw/main/dartkiller/Dart-Killer.apk",
   "mac_arm64": "https://github.com/luccidino/a-a-z-telechargements/raw/main/dartkiller/Dart-Killer.dmg",
   "mac_x64": "https://github.com/luccidino/a-a-z-telechargements/raw/main/dartkiller/Dart-Killer-Intel.dmg"
 }
