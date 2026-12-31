@@ -1,14 +1,14 @@
 {
-  "version": "1.15",
+  "version": "1.16",
   "notes": {
-    "fr": "Nouveau jeu : le Tour du monde. Boutons de jeux séparés à l'accueil.",
-    "en": "New game: Around the World. Separate game buttons on the home screen.",
-    "es": "Nuevo juego: la Vuelta al mundo. Botones de juego separados en el inicio.",
-    "zh": "新游戏：环游世界。主页游戏按钮分开显示。"
+    "fr": "La sortie conseillée s'affiche en grand au 301, 501 et 701. Nouveau : Dart Killer pour Windows.",
+    "en": "The suggested checkout is now shown big in 301, 501 and 701. New: Dart Killer for Windows.",
+    "es": "El cierre sugerido se muestra en grande en 301, 501 y 701. Nuevo: Dart Killer para Windows.",
+    "zh": "301、501、701 中建议收镖方式现在醒目显示。新增：Windows 版 Dart Killer。"
   },
   "page": "https://a-a-z-solutions.fr/dartkiller/",
-  "android": "https://github.com/luccidino/a-a-z-telechargements/releases/download/dartkiller-1.14/Dart-Killer.apk",
-  "mac_arm64": "https://github.com/luccidino/a-a-z-telechargements/releases/download/dartkiller-1.14/Dart-Killer.dmg",
-  "mac_x64": "https://github.com/luccidino/a-a-z-telechargements/releases/download/dartkiller-1.14/Dart-Killer-Intel.dmg",
-  "windows": "https://github.com/luccidino/a-a-z-telechargements/releases/download/dartkiller-1.14/Dart-Killer-Setup.exe"
+  "android": "https://github.com/luccidino/a-a-z-telechargements/releases/download/dartkiller-1-16/dart.killer.1.16.apk",
+  "mac_arm64": "https://github.com/luccidino/a-a-z-telechargements/releases/download/dartkiller-1-16/Dart-Killer-1.16-arm64.dmg",
+  "mac_x64": "https://github.com/luccidino/a-a-z-telechargements/releases/download/dartkiller-1-16/Dart-Killer-1.16-x64.dmg",
+  "windows": "https://github.com/luccidino/a-a-z-telechargements/releases/download/dartkiller-1-16/Dart-Killer-1.16-Setup.exe"
 }
