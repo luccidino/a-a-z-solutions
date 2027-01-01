@@ -1,14 +1,17 @@
 {
-  "version": "1.17",
+  "version": "1.18",
   "notes": {
-    "fr": "Killer : boutons ×2 et ×3 sur chaque joueur, case du tireur agrandie, numéros de 1 à 20. 301 : premier en vert, dernier en rouge. Règles détaillées de chaque jeu.",
-    "en": "Killer: ×2 and ×3 buttons on each player, bigger thrower tile, numbers 1 to 20. 301: leader in green, last in red. Detailed rules for every game.",
-    "es": "Killer: botones ×2 y ×3 en cada jugador, casilla del tirador más grande, números del 1 al 20. 301: primero en verde, último en rojo. Reglas detalladas de cada juego.",
-    "zh": "Killer：每位玩家都有 ×2 和 ×3 按钮，投镖者方块放大，号码 1 到 20。301：领先者绿色，最后一名红色。每个游戏都有详细规则。"
+    "fr": "Nouveau : les mises à jour s'installent désormais directement dans l'appli, d'un seul bouton.",
+    "en": "New: updates now install directly inside the app, with a single button.",
+    "es": "Nuevo: las actualizaciones se instalan directamente en la app, con un solo botón.",
+    "zh": "新功能：更新现在可以在应用内一键直接安装。"
   },
   "page": "https://a-a-z-solutions.fr/dartkiller/",
   "android": "https://github.com/luccidino/a-a-z-telechargements/raw/main/dartkiller/Dart-Killer.apk",
   "mac_arm64": "https://github.com/luccidino/a-a-z-telechargements/raw/main/dartkiller/Dart-Killer.dmg",
   "mac_x64": "https://github.com/luccidino/a-a-z-telechargements/raw/main/dartkiller/Dart-Killer-Intel.dmg",
-  "windows": "https://github.com/luccidino/a-a-z-telechargements/raw/main/dartkiller/Dart-Killer-Setup.exe"
+  "windows": "https://github.com/luccidino/a-a-z-telechargements/raw/main/dartkiller/Dart-Killer-Setup.exe",
+  "hot": {
+    "min_shell": 2
+  }
 }
