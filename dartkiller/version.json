@@ -1,14 +1,14 @@
 {
-  "version": "1.16",
+  "version": "1.17",
   "notes": {
-    "fr": "La sortie conseillée s'affiche en grand au 301, 501 et 701. Nouveau : Dart Killer pour Windows.",
-    "en": "The suggested checkout is now shown big in 301, 501 and 701. New: Dart Killer for Windows.",
-    "es": "El cierre sugerido se muestra en grande en 301, 501 y 701. Nuevo: Dart Killer para Windows.",
-    "zh": "301、501、701 中建议收镖方式现在醒目显示。新增：Windows 版 Dart Killer。"
+    "fr": "Killer : boutons ×2 et ×3 sur chaque joueur, case du tireur agrandie, numéros de 1 à 20. 301 : premier en vert, dernier en rouge. Règles détaillées de chaque jeu.",
+    "en": "Killer: ×2 and ×3 buttons on each player, bigger thrower tile, numbers 1 to 20. 301: leader in green, last in red. Detailed rules for every game.",
+    "es": "Killer: botones ×2 y ×3 en cada jugador, casilla del tirador más grande, números del 1 al 20. 301: primero en verde, último en rojo. Reglas detalladas de cada juego.",
+    "zh": "Killer：每位玩家都有 ×2 和 ×3 按钮，投镖者方块放大，号码 1 到 20。301：领先者绿色，最后一名红色。每个游戏都有详细规则。"
   },
   "page": "https://a-a-z-solutions.fr/dartkiller/",
-  "android": "https://github.com/luccidino/a-a-z-telechargements/releases/download/dartkiller-1-16/DartKiller.apk",
-  "mac_arm64": "https://github.com/luccidino/a-a-z-telechargements/releases/download/dartkiller-1-16/Dart-Killer-1.16-arm64.dmg",
-  "mac_x64": "https://github.com/luccidino/a-a-z-telechargements/releases/download/dartkiller-1-16/Dart-Killer-1.16-x64.dmg",
-  "windows": "https://github.com/luccidino/a-a-z-telechargements/releases/download/dartkiller-1-16/Dart-Killer-1.16-Setup.exe"
+  "android": "https://github.com/luccidino/a-a-z-telechargements/raw/main/dartkiller/Dart-Killer.apk",
+  "mac_arm64": "https://github.com/luccidino/a-a-z-telechargements/raw/main/dartkiller/Dart-Killer.dmg",
+  "mac_x64": "https://github.com/luccidino/a-a-z-telechargements/raw/main/dartkiller/Dart-Killer-Intel.dmg",
+  "windows": "https://github.com/luccidino/a-a-z-telechargements/raw/main/dartkiller/Dart-Killer-Setup.exe"
 }
