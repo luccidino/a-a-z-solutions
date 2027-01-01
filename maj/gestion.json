@@ -1,11 +1,12 @@
 {
- "version": "2.14.0",
- "date": "2026-12-23",
+ "version": "2.15.0",
+ "date": "2027-01-01",
  "notes": [
-  "Le logiciel s'appelle désormais « A à Z gestion immobilière »",
-  "Vos données restent au même endroit : rien à déplacer"
+  "Nouveau (facultatif) : synchronisez plusieurs PC par Internet avec votre propre compte Firebase — Paramètres › Synchronisation cloud",
+  "Guide pas à pas intégré pour créer votre Firebase (gratuit pour un usage courant)",
+  "Les loyers générés chaque mois ne peuvent plus être créés en double"
  ],
- "paquet": "https://a-a-z-solutions.fr/telechargements/gestion/maj/A-a-Z-gestion-app-2.14.0.zip",
- "sha256": "968414e423bab14450ce8b617aa3d8e794268157655a868c779bbc0735296e98",
- "taille": 725942
+ "paquet": "https://a-a-z-solutions.fr/telechargements/gestion/maj/A-a-Z-gestion-app-2.15.0.zip",
+ "sha256": "b5e0f62194128b26a569524c6e7e2fdfb1de19f8d3637a927dd65619b97be93b",
+ "taille": 740165
 }

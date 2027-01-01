@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synchroniser plusieurs PC avec Firebase — A à Z gestion immobilière</title>
+<link rel="icon" href="/az-gestion.svg" type="image/svg+xml">
+<style>
+  :root { --navy: #1f3a5f; --orange: #e8792b; --doux: #5c6a7b; --trait: #dfe5ee; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Inter, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1d2733; background: #f3f5f9; line-height: 1.6; }
+  header { background: var(--navy); color: #fff; padding: 28px 20px 30px; }
+  header .in, main { max-width: 820px; margin: 0 auto; }
+  header img { width: 52px; height: 52px; vertical-align: middle; margin-right: 12px; border-radius: 12px; }
+  header h1 { display: inline; font-size: 24px; vertical-align: middle; }
+  header p { color: #c9d5e5; margin: 14px 0 0; }
+  main { padding: 24px 20px 60px; }
+  section { background: #fff; border: 1px solid var(--trait); border-radius: 14px; padding: 20px 24px; margin-bottom: 16px; }
+  h2 { color: var(--navy); font-size: 19px; margin: 0 0 10px; display: flex; gap: 10px; align-items: center; }
+  h2 .n { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--navy); color: #fff; font-size: 15px; display: inline-flex; align-items: center; justify-content: center; }
+  ol { padding-left: 22px; margin: 6px 0; } li { margin: 4px 0; }
+  .btn { display: inline-block; background: #eef2f7; border: 1px solid #c8d2df; border-radius: 5px; padding: 0 6px; font-weight: 600; font-size: 14px; color: var(--navy); white-space: nowrap; }
+  code, pre { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; }
+  code { background: #eef2f7; padding: 1px 5px; border-radius: 4px; color: var(--navy); }
+  pre { background: #14263d; color: #e5edf7; padding: 14px 16px; border-radius: 10px; overflow-x: auto; position: relative; }
+  .copier { position: absolute; top: 8px; right: 8px; background: var(--orange); color: #fff; border: 0; border-radius: 6px; padding: 4px 10px; font-weight: 600; cursor: pointer; }
+  .note { background: #f0f5fb; border-left: 4px solid var(--navy); border-radius: 8px; padding: 10px 14px; margin: 10px 0; font-size: 15px; }
+  .warn { background: #fff5ec; border-left-color: var(--orange); }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; } td { border-bottom: 1px solid var(--trait); padding: 6px 8px; vertical-align: top; } td:first-child { font-weight: 600; width: 38%; }
+  a { color: #24589e; }
+</style>
+</head>
+<body>
+<header><div class="in">
+  <img src="/az-gestion.svg" alt=""><h1>Synchroniser plusieurs PC avec Firebase</h1>
+  <p>Facultatif. Pour que tous vos PC — au bureau, à la maison, en agence — partagent les mêmes données en temps réel, avec votre propre compte Firebase (Google). Comptez environ 10 minutes.</p>
+</div></header>
+<main>
+
+<section>
+  <h2>À savoir avant de commencer</h2>
+  <ul>
+    <li><b>Vos données restent chez vous</b> : elles sont stockées dans <i>votre</i> projet Firebase, protégé par votre e-mail et votre mot de passe. A à Z Solutions n'y a pas accès et n'en garde aucune copie.</li>
+    <li><b>Gratuit pour un usage courant</b> (offre « Spark » de Firebase, sans carte bancaire) : 1 Go de données, 10 Go téléchargés par mois, 100 connexions simultanées — largement assez pour quelques PC et plusieurs centaines de baux.</li>
+    <li><b>Chaque PC garde une copie complète</b> : il continue de fonctionner sans Internet et se met à jour dès le retour de la connexion.</li>
+    <li>Vous avez besoin d'un <b>compte Google</b> (Gmail) pour ouvrir Firebase.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">1</span>Créer le projet Firebase</h2>
+  <ol>
+    <li>Ouvrez <a href="https://console.firebase.google.com" target="_blank" rel="noopener">console.firebase.google.com</a> et connectez-vous avec votre compte Google.</li>
+    <li>Cliquez sur <span class="btn">Créer un projet</span> (ou « Ajouter un projet »), donnez-lui un nom, par exemple <code>ma-gestion-immo</code>, puis <span class="btn">Continuer</span>.</li>
+    <li>Google Analytics n'est pas nécessaire : vous pouvez le désactiver. Cliquez sur <span class="btn">Créer le projet</span>, attendez quelques secondes puis <span class="btn">Continuer</span>.</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="n">2</span>Activer la connexion par e-mail</h2>
+  <ol>
+    <li>Dans le menu de gauche, ouvrez <b>Authentication</b> (rubrique « Créer » / « Build », ou tapez « Authentication » dans la recherche), puis <span class="btn">Commencer</span>.</li>
+    <li>Onglet <b>Méthode de connexion</b> (Sign-in method) : choisissez <b>Adresse e-mail/Mot de passe</b>, activez le premier interrupteur, puis <span class="btn">Enregistrer</span>.</li>
+  </ol>
+  <div class="note">Le compte lui-même sera créé depuis A à Z gestion immobilière (étape 5) : inutile d'ajouter un utilisateur ici.</div>
+</section>
+
+<section>
+  <h2><span class="n">3</span>Créer la base de données</h2>
+  <ol>
+    <li>Dans le menu de gauche, ouvrez <b>Realtime Database</b> (attention : pas « Firestore »), puis <span class="btn">Créer une base de données</span>.</li>
+    <li>Emplacement : choisissez <b>Belgique (europe-west1)</b> pour que vos données restent en Europe, puis <span class="btn">Suivant</span>.</li>
+    <li>Choisissez <b>Démarrer en mode verrouillé</b>, puis <span class="btn">Activer</span>.</li>
+    <li>En haut de la page de la base apparaît son adresse, par exemple <code>https://ma-gestion-immo-default-rtdb.europe-west1.firebasedatabase.app</code>. Notez-la.</li>
+    <li>Ouvrez l'onglet <b>Règles</b>, remplacez tout le texte par celui-ci, puis cliquez sur <span class="btn">Publier</span> :
+<pre id="regles">{
+  "rules": {
+    "comptes": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    }
+  }
+}</pre></li>
+  </ol>
+  <div class="note">Ces règles font que seul votre compte peut lire et écrire vos données. Sans elles, la synchronisation est refusée.</div>
+</section>
+
+<section>
+  <h2><span class="n">4</span>Récupérer la configuration</h2>
+  <ol>
+    <li>Cliquez sur la roue dentée ⚙ en haut à gauche › <b>Paramètres du projet</b>.</li>
+    <li>Dans l'onglet <b>Général</b>, en bas, rubrique « Vos applications », cliquez sur l'icône <b>Web</b> <code>&lt;/&gt;</code>.</li>
+    <li>Donnez un nom (par exemple <code>A à Z gestion</code>), ne cochez pas « Firebase Hosting », puis <span class="btn">Enregistrer l'application</span>.</li>
+    <li>Firebase affiche un bloc de code qui commence par <code>const firebaseConfig = {</code>. <b>Copiez tout ce bloc</b> (de <code>const firebaseConfig</code> jusqu'à l'accolade fermante <code>};</code>). Vous le retrouverez plus tard au même endroit.</li>
+  </ol>
+  <div class="note">Si la ligne <code>databaseURL</code> n'apparaît pas dans ce bloc, ce n'est pas grave : vous collerez l'adresse notée à l'étape 3 dans le champ prévu.</div>
+</section>
+
+<section>
+  <h2><span class="n">5</span>Connecter le premier PC</h2>
+  <ol>
+    <li>Sur le PC qui contient déjà vos données, ouvrez A à Z gestion immobilière en administrateur : <b>Paramètres › Synchronisation cloud (Firebase)</b>.</li>
+    <li>Collez la configuration dans <b>Configuration Firebase</b> (et l'adresse de la base si besoin).</li>
+    <li>Choisissez l'<b>e-mail et le mot de passe du compte de synchronisation</b> (6 caractères minimum). Ce sont ceux que vous taperez sur tous vos PC : notez-les précieusement.</li>
+    <li>Cliquez sur <span class="btn">Créer le compte (premier PC)</span>. Les données de ce PC partent dans votre Firebase ; l'état passe à <b>Synchronisé</b>.</li>
+  </ol>
+  <div class="note warn"><b>Conseil sécurité</b> : une fois le compte créé, dans Firebase › Authentication › <b>Paramètres</b> › « Actions des utilisateurs », décochez <b>Autoriser la création de comptes</b> (Enable create / sign-up) puis enregistrez. Personne d'autre ne pourra alors créer de compte dans votre projet.</div>
+</section>
+
+<section>
+  <h2><span class="n">6</span>Connecter les autres PC</h2>
+  <ol>
+    <li>Installez A à Z gestion immobilière sur l'autre PC, en <b>poste principal</b>, et créez un compte provisoire à la première ouverture.</li>
+    <li><b>Paramètres › Synchronisation cloud (Firebase)</b> : collez la même configuration, tapez le <b>même e-mail et le même mot de passe</b>, puis <span class="btn">Se connecter</span>.</li>
+    <li>Le logiciel indique que le compte contient déjà des données : choisissez <span class="btn">Récupérer les données du cloud</span>. Une sauvegarde de ce PC est faite avant.</li>
+    <li>Reconnectez-vous ensuite avec <b>les identifiants du premier PC</b> : les utilisateurs sont eux aussi partagés.</li>
+  </ol>
+  <p>Chaque modification faite sur un PC apparaît en une à deux secondes sur tous les autres.</p>
+</section>
+
+<section>
+  <h2><span class="n">7</span>Au quotidien</h2>
+  <table>
+    <tr><td>Un seul PC pour les automatisations</td><td>Dans Paramètres › Synchronisation cloud, laissez cochée la case « Ce PC exécute les automatisations » sur <b>un seul</b> PC (celui qui reste allumé). Sinon les mêmes avis et quittances partiraient plusieurs fois.</td></tr>
+    <tr><td>Sans Internet</td><td>Le logiciel fonctionne normalement. Les modifications sont envoyées dès le retour de la connexion. Si deux PC ont modifié la même fiche entre-temps, la modification la plus récente est gardée.</td></tr>
+    <tr><td>Factures</td><td>Une facture ne peut être émise (numérotée) que si le PC est connecté, pour éviter deux factures portant le même numéro sur deux PC.</td></tr>
+    <tr><td>Documents rangés</td><td>Les PDF de la rubrique Documents créés sur un PC sont envoyés dans le cloud et s'ouvrent sur les autres PC (connexion nécessaire la première fois).</td></tr>
+    <tr><td>Licence</td><td>La licence reste propre à chaque PC : saisissez le code sur chacun.</td></tr>
+    <tr><td>Téléphones et tablettes</td><td>Ils continuent de se connecter à un PC comme avant (même Wi-Fi, ou Tailscale à distance).</td></tr>
+    <tr><td>Arrêter la synchronisation</td><td>Paramètres › Synchronisation cloud › <span class="btn">Déconnecter ce PC</span>. Ses données restent sur le PC.</td></tr>
+    <tr><td>Supprimer vos données du cloud</td><td>Dans Firebase › Realtime Database › onglet Données, supprimez le nœud <code>comptes</code> — ou supprimez le projet entier dans les Paramètres du projet.</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>En cas de problème</h2>
+  <table>
+    <tr><td>« La connexion par e-mail n'est pas activée »</td><td>Refaites l'étape 2.</td></tr>
+    <tr><td>« Firebase refuse l'accès »</td><td>Les règles de l'étape 3 ne sont pas publiées : copiez-les à nouveau puis <span class="btn">Publier</span>.</td></tr>
+    <tr><td>« Adresse de la Realtime Database introuvable »</td><td>Collez l'adresse de la base (étape 3, point 4) dans le champ « Adresse de la Realtime Database ».</td></tr>
+    <tr><td>« Clé d'API incorrecte »</td><td>Recopiez le bloc <code>firebaseConfig</code> en entier (étape 4).</td></tr>
+    <tr><td>« Un compte existe déjà avec cette adresse »</td><td>Utilisez <span class="btn">Se connecter</span> au lieu de « Créer le compte ».</td></tr>
+    <tr><td>Mot de passe oublié</td><td>Firebase › Authentication › Utilisateurs › ⋮ sur votre compte › Réinitialiser le mot de passe ; puis reconnectez chaque PC.</td></tr>
+  </table>
+</section>
+</main>
+<script>
+  const pre = document.getElementById('regles'); const b = document.createElement('button'); b.className = 'copier'; b.textContent = 'Copier';
+  b.onclick = () => { navigator.clipboard.writeText(pre.firstChild.textContent.trim()).then(() => { b.textContent = 'Copié ✓'; setTimeout(() => b.textContent = 'Copier', 2000); }); };
+  pre.appendChild(b);
+</script>
+</body>
+</html>
